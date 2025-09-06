@@ -1,0 +1,178 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  height: 100%;
+}
+
+/*---- apply a natural box layout model to all elements -------*/
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100%;
+  font-family: $defaultFont;
+  font-weight: $normalWeight;
+  color: $fontColor;
+  background-color: $bgPrimary;
+}
+
+#headerWrapper {border-bottom: 1px solid $borderColor;}
+header {
+    display: grid;
+    grid-template-columns: 40px 1fr auto; // logo, brand, phone
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $lightWeight;
+        color: $primaryColor;
+    }
+    a.phone { justify-self: end; color: $textPrimary; text-decoration: none; font-weight: $normalWeight; }
+} // end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+
+#navWrapper {
+  background-color: $bgSurface;
+}
+
+/* Mobile-first: vertical, full-width menu */
+nav {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 $gutter; // inset the list from edges like the mock
+    display: block;
+  }
+  li { margin: 0; }
+
+  a {
+    display: block;
+    padding: 0.9rem $gutter;
+    color: $textPrimary;
+    text-decoration: none;
+    text-align: left; // left-align like the mock
+  }
+
+  // space between items like the mock
+  li + li { margin-top: 1.25rem; }
+
+  // active item gets pill background and stays full-width
+  li.active a {
+    width: 100%;
+    background-color: rgba($textPrimary, 0.12);
+    border-radius: 14px;
+  }
+}
+
+// begin the footer
+#footerWrapper {
+    background-color: $bgSurface;
+}
+footer {
+    padding: 0.5rem $gutter;
+    color: $textSecondary;
+    border-top: 1px solid $borderColor;
+    text-align: center;
+    p{
+        margin: 0;
+        font-weight: $lightWeight;
+    }
+}
+
+/* Global focus visibility for keyboard users */
+:focus-visible {
+  outline: 3px solid $accentHighlight;
+  outline-offset: 2px;
+}
+
+/* Links */
+a {
+  color: $accentHighlight;
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: $normalWeight;
+  line-height: 1.1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, border-color 150ms, box-shadow 150ms;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: $accentPrimary;
+  color: #fff;
+  border-color: darken($accentPrimary, 6%);
+  &:hover,
+  &:focus-visible {
+    background-color: darken($accentPrimary, 8%);
+  }
+  &:active {
+    background-color: darken($accentPrimary, 12%);
+  }
+}
+
+.btn-highlight {
+  background-color: $accentHighlight;
+  color: #111;
+  border-color: darken($accentHighlight, 10%);
+  &:hover,
+  &:focus-visible {
+    background-color: darken($accentHighlight, 6%);
+  }
+  &:active {
+    background-color: darken($accentHighlight, 10%);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  color: $textPrimary;
+  border-color: $accentHighlight;
+  &:hover,
+  &:focus-visible {
+    background-color: rgba($accentHighlight, 0.15);
+  }
+}
+
+/* Card */
+.card {
+  background-color: $bgSurface;
+  color: $textPrimary;
+  border: 1px solid $borderColor;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Main gallery/grid: mobile-first flex layout */
+.parent {
+  display: flex;
+  flex-direction: column;
+  gap: $gutter;
+  padding: 0 $gutter;
+  > div { flex: 1 1 100%; }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem;
+  }
+  p { margin: 0.25rem 0 0 0; }
+}
